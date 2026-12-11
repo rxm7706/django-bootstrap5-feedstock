@@ -2,17 +2,15 @@
 schema_version: 1
 
 context:
-  name: django-bootstrap5
-  version: '26.3'
-  python_min: '3.10'
+  version: "26.4"
 
 package:
-  name: ${{ name|lower }}
+  name: django-bootstrap5
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/django_bootstrap5-${{ version }}.tar.gz
-  sha256: 340df3a8ff841e591e7e86d41e49412a19d8af7eb1a5df0cfb8ebfa7c4b5ed8d
+  url: https://files.pythonhosted.org/packages/source/d/django-bootstrap5/django_bootstrap5-${{ version }}.tar.gz
+  sha256: 33b6b13096ac22220a84615f389886df19b49508b1e5a6360dd26e8b7b5606fe
 
 build:
   number: 0
@@ -22,25 +20,30 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
-    - uv-build >=0.8.3,<0.9.0
     - pip
+    - uv-build >=0.9.6,<0.11.0
   run:
-    - python >=${{ python_min }},<4
+    - python >=${{ python_min }}
     - django >=5.2
+
 tests:
   - python:
       imports:
         - django_bootstrap5
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
-  summary: Bootstrap 5 for Django
   homepage: https://github.com/zostera/django-bootstrap5
   license: BSD-3-Clause
   license_file: LICENSE
+  summary: Bootstrap 5 for Django
+  description: |
+    Bootstrap 5 for Django
   repository: https://github.com/zostera/django-bootstrap5
-  documentation: https://github.com/zostera/django-bootstrap5#readme
+  documentation: https://django-bootstrap5.readthedocs.io/
 
 extra:
   recipe-maintainers:
